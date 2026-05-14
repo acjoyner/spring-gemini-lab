@@ -1,0 +1,26 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+.mvn/wrapper/
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Spring Cloud Config (Local native repo if applicable)
+config-repo/

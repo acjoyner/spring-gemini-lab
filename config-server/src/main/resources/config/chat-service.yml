@@ -1,0 +1,52 @@
+spring:
+  ai:
+    google:
+      genai:
+        api-key: ${GOOGLE_GENAI_API_KEY:AIzaSyAgjeWXhhuhGyTIYlK8tHFF-allYOCXbXM}
+        chat:
+          options:
+            model: gemini-flash-latest
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://db:3306/lab_db}
+    username: ${SPRING_DATASOURCE_USERNAME:user1}
+    password: ${SPRING_DATASOURCE_PASSWORD:password123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      initialization-fail-timeout: -1
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:redis}
+      port: 6379
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000 # 1 hour
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        temp:
+          use_jdbc_metadata_defaults: false
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:rabbitmq}
+    port: 5672
+    username: ${RABBITMQ_USER:user}
+    password: ${RABBITMQ_PASSWORD:password}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka/

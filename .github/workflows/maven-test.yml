@@ -1,0 +1,31 @@
+name: Build and Test Microservices
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: 'maven'
+
+    - name: Build and Test Discovery Server
+      run: mvn -f discovery-server/pom.xml clean test
+
+    - name: Build and Test Config Server
+      run: mvn -f config-server/pom.xml clean test
+
+    - name: Build and Test Chat Service
+      run: mvn -f chat-service/pom.xml clean test
