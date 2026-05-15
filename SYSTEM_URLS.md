@@ -7,7 +7,9 @@ This document provides a quick reference for all the services running in the orc
 | :--- | :--- | :--- |
 | **Frontend** | [http://localhost:3000](http://localhost:3000) | Main React chat application. |
 | **Eureka Dashboard** | [http://localhost:8761](http://localhost:8761) | Service Registry status and health. |
+| **Kafka UI** | [http://localhost:8080](http://localhost:8080) | Visualize Kafka topics and events. |
 | **RabbitMQ Management** | [http://localhost:15672](http://localhost:15672) | Queue monitoring (User: `user`, Pass: `password`). |
+| **Kibana** | [http://localhost:5601](http://localhost:5601) | Dashboard for Elasticsearch data. |
 
 ## ⚙️ Infrastructure & Configuration
 | Service | URL | Description |
@@ -17,6 +19,7 @@ This document provides a quick reference for all the services running in the orc
 | **MySQL Database** | `localhost:3306` | Persistent storage for chat history. |
 | **Redis Cache** | `localhost:6379` | High-performance AI response caching. |
 | **Kafka Broker** | `localhost:9092` | High-throughput event streaming. |
+| **Elasticsearch** | [http://localhost:9200](http://localhost:9200) | Search and analytics engine. |
 
 ## 🚀 Microservice APIs (Internal)
 | Service | URL | Key Endpoints |
